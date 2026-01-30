@@ -195,6 +195,77 @@ const LoginPage: React.FC = () => {
                   </div>
                 )}
 
+                {/* Email/Password Login */}
+                <form onSubmit={handleEmailLogin} className="space-y-4">
+                  {error && (
+                    <div className="bg-red-50 border border-red-200 rounded-2xl p-3 text-sm text-red-700 text-center">
+                      {error}
+                    </div>
+                  )}
+                  <div>
+                    <label className="block text-right text-purple-900 font-bold mb-2 text-sm">
+                      البريد الإلكتروني
+                    </label>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className={`w-full px-4 py-3 border-2 rounded-xl text-right focus:outline-none transition-colors text-sm ${
+                        fieldErrors.email
+                          ? 'border-red-500 focus:border-red-600'
+                          : 'border-purple-200 focus:border-purple-500'
+                      }`}
+                      placeholder="example@email.com"
+                      disabled={isLoggingIn}
+                    />
+                    {fieldErrors.email && (
+                      <p className="text-red-600 text-xs mt-1 text-right font-medium">
+                        {fieldErrors.email}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <label className="block text-right text-purple-900 font-bold mb-2 text-sm">
+                      كلمة المرور
+                    </label>
+                    <input
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className={`w-full px-4 py-3 border-2 rounded-xl text-right focus:outline-none transition-colors text-sm ${
+                        fieldErrors.password
+                          ? 'border-red-500 focus:border-red-600'
+                          : 'border-purple-200 focus:border-purple-500'
+                      }`}
+                      placeholder="••••••••"
+                      disabled={isLoggingIn}
+                    />
+                    {fieldErrors.password && (
+                      <p className="text-red-600 text-xs mt-1 text-right font-medium">
+                        {fieldErrors.password}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={isLoggingIn}
+                    className={`w-full py-3 rounded-2xl font-bold transition-all shadow-lg text-sm ${
+                      isLoggingIn
+                        ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                        : 'bg-purple-600 text-white hover:bg-purple-700'
+                    }`}
+                  >
+                    تسجيل الدخول
+                  </button>
+                </form>
+
+                {/* Divider */}
+                <div className="flex items-center gap-3 text-gray-400 text-xs">
+                  <div className="flex-1 h-px bg-gray-200"></div>
+                  <span>أو</span>
+                  <div className="flex-1 h-px bg-gray-200"></div>
+                </div>
+
                 {/* Google Login */}
                 <div className="flex justify-center">
                   <div className="transform hover:scale-105 transition-transform duration-200">
